@@ -52,8 +52,8 @@ const mx=t=>esc(t).replace(/「([^「」]*)」/g,(m,a)=>`<span lang="ja">「${ru
 // 语法详细讲解按级别载入
 const DL={};const loadD=lv=>DL[lv]=DL[lv]||new Promise((r,j)=>{const s=document.createElement('script');s.src='content/d'+lv[1]+'.js';s.onload=()=>r(window['D'+lv[1]]);s.onerror=()=>{DL[lv]=null;s.remove();j(Error('没有载入'))};document.head.append(s)});
 // 播放一段录音里的某一句；没有录音就用设备语音
-function clip(src,s,e,text,rate=1){if(!+e)return say(text,{rate:.95*rate});const a=SPR._c=SPR._c||new Audio(),u=`audio/g/${src}.mp3`;clearTimeout(a._t);window.speechSynthesis&&speechSynthesis.cancel();a.onerror=()=>say(text,{rate:.95*rate});
-  const go=()=>{a.playbackRate=rate;a.currentTime=+s;a.play().catch(()=>{});a._t=setTimeout(()=>a.pause(),(e-s)/rate*1000+150)};if(a._s!==u||a.error){a._s=u;a.src=u;a.addEventListener('loadedmetadata',go,{once:true});a.load()}else a.readyState>=1?go():a.addEventListener('loadedmetadata',go,{once:true})}
+function clip(src,s,e,text,rate=1){if(!+e)return say(text,{rate:.95*rate});const a=SPR._c=SPR._c||new Audio(),u=`audio/g/${src}.mp3`;clearInterval(a._t);window.speechSynthesis&&speechSynthesis.cancel();a.onerror=()=>say(text,{rate:.95*rate});
+  const go=()=>{a.playbackRate=rate;a.currentTime=+s;a.play().catch(()=>{});a._t=setInterval(()=>{if(a.currentTime>=+e+.08||a.ended||a.paused&&a.currentTime>+s+.3){a.pause();clearInterval(a._t)}},40)};if(a._s!==u||a.error){a._s=u;a.src=u;a.addEventListener('loadedmetadata',go,{once:true});a.load()}else a.readyState>=1?go():a.addEventListener('loadedmetadata',go,{once:true})}
 const clipBtn=(id,t,text)=>'<span class="nw">'+[['听',1],['慢',.72]].map(([l,r])=>`<button class="alt sm" data-clip="${id}" data-s="${t?t[0]:0}" data-e="${t?t[1]:0}" data-t="${esc(plain(text))}" data-r="${r}" aria-label="${r<1?'慢速朗读':'朗读'}">${l}</button>`).join(' ')+'</span>';
 document.addEventListener('click',e=>{const d=e.target.closest('[data-clip]')?.dataset;if(d)clip(d.clip,d.s,d.e,d.t,+d.r)});
 const PAGES={};

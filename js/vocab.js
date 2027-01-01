@@ -6,7 +6,9 @@ function gradeW(k,g){const c=fsrsOf().next(cardOf(k),parseDay(day()),g).card;let
 const stab=k=>S.voc[k]?.s||0;
 const WL={};function wordsOf(lv){if(WL[lv])return WL[lv];return WL[lv]=window['W'+lv[1]].split('\n').map((l,i)=>{const[w,p,pos,r,c,f,x1,z1,x2,z2,rel]=l.split('\t');return{k:w+'/'+(/^[A-Za-z]/.test(r)?w:r),w,p,pos,r:/^[A-Za-z]/.test(r)?'':r,en:/^[A-Za-z]/.test(r)?r:'',c,f:+f||0,x:[[x1,z1],[x2,z2]].filter(a=>a[0]),rel,lv,i}})}
 const myW=()=>S.mywords.map(m=>({k:'my/'+m.w,w:m.w,p:'',pos:'',r:m.r||'',en:'',c:m.c,f:0,x:[],lv:'我的'}));
-const allW=()=>[...scope().flatMap(wordsOf),...myW()];
+// 目标级别的词全部学过以后，自动接着背下一级
+const wScope=()=>{const s=scope();let n;while((n=LVS[s.length])&&wordsOf(s[s.length-1]).every(w=>S.voc[w.k]||S.known[w.k]))s.push(n);return s};
+const allW=()=>[...wScope().flatMap(wordsOf),...myW()];
 const FQ={1:'高频',2:'中频',3:'低频'};
 const gp=w=>w.lv+(w.f?' '+FQ[w.f]:'');
 function vocQueue(){const all=allW().filter(w=>!S.known[w.k]),t=day(),due=all.filter(w=>S.voc[w.k]&&S.voc[w.k].due<=t),nw=all.filter(w=>!S.voc[w.k]),left=Math.max(1,diffDays(t,S.set.date)-21);

@@ -1,7 +1,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#101824);--ink:light-dark(#14233a,#e6edf6);--mute:light-dark(#586579,#9fb0c6);--line:light-dark(#d5dce5,#2c3a4f);--panel:light-dark(#eef3f7,#1a2536);
 --btn:light-dark(#14233a,#dce7f5);--onbtn:light-dark(#fff,#101824);--link:light-dark(#0a5f92,#82c4ee);
---kana:light-dark(#6b7785,#98a5b5);--n5:light-dark(#178a4c,#4cc285);--n4:light-dark(#0877b5,#55b4ea);--n3:light-dark(#d95f02,#ff9a4d);--n2:light-dark(#bd2648,#ff7f99);
+--kana:light-dark(#6b7785,#98a5b5);--n5:light-dark(#178a4c,#4cc285);--n4:light-dark(#0877b5,#55b4ea);--n3:light-dark(#d95f02,#ff9a4d);--n2:light-dark(#bd2648,#ff7f99);--n1:light-dark(#6d3fb0,#b99af0);
 --ok:light-dark(#156b3e,#6fd6a2);--okb:light-dark(#e2f4ea,#173527);--no:light-dark(#b3261e,#ff9d94);--nob:light-dark(#fdeceb,#3d201f);--lc:var(--n5);
 --jf:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -71,3 +71,13 @@ fieldset.q{border:0;padding:12px 0;margin:0;scroll-margin-top:80px}legend{font-s
 .kw{grid-template-columns:minmax(0,1fr)}.kd{position:static;order:-1;display:grid;grid-template-columns:auto 1fr;gap:0 18px;text-align:left;align-items:center}.kd .kb{grid-row:span 4;font-size:84px}.bar.w{grid-template-columns:104px minmax(0,1fr) 84px;font-size:15px}.lr{grid-template-columns:minmax(0,1fr);gap:6px}
 .list>li{flex-wrap:wrap}.list>li>.btn{margin-left:auto}.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.rate button{min-width:0;padding:8px 2px;min-height:60px}.rate>:only-child,.rate #nx,.rate #kn{grid-column:1/-1}.stem{font-size:19px}.opt{font-size:17px}.pass{padding:14px 15px;margin-inline:-4px}.vcard{padding:18px 14px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.xbar b{display:none}.xbar .clock{margin-right:auto}.xbar button{padding:6px 12px;min-height:42px}}
+
+/* 句型页 */
+.stn{display:flex;list-style:none;margin:6px 0 26px;padding:0;max-width:720px;position:relative}.stn::before{content:"";position:absolute;left:8%;right:8%;top:13px;height:8px;background:var(--lc)}.stn li{flex:1;margin:0;position:relative;text-align:center}.stn a{display:block;color:inherit;text-decoration:none;font-size:14px;min-height:56px}.stn i{display:block;width:24px;height:24px;margin:5px auto 4px;border-radius:50%;border:4px solid var(--lc);background:var(--bg)}.stn .done i{background:var(--lc)}.stn .cur i{width:34px;height:34px;margin:0 auto;border-color:var(--ink);background:var(--bg)}.stn .cur{font-weight:700}.stn a:hover{text-decoration:underline}
+.pt1 h1{margin-bottom:4px}.pt1 .tx p{line-height:2}.pt1 h2{margin-top:34px}.bn{border-collapse:separate;border-spacing:0 6px;width:auto}.bn td{border:0;padding:5px 12px;background:var(--panel);font-family:var(--jf);line-height:1.9;vertical-align:middle}.bn td+td::before{content:"→";color:var(--mute);margin-right:12px}.bn td:first-child{border-radius:8px 0 0 8px}.bn td:last-child{border-radius:0 8px 8px 0}
+.xo{display:grid;gap:8px;margin:0 0 10px;max-width:720px}.xo p{margin:0;padding:8px 14px;border-radius:8px;font-size:18px;display:flex;gap:12px;max-width:none}.xo .x{background:var(--nob)}.xo .o{background:var(--okb)}.xo b{flex:none}.xo .x b{color:var(--no)!important}.xo .o b{color:var(--ok)!important}
+.prx{border:1.5px solid var(--line);border-top:8px solid var(--lc);border-radius:10px;padding:18px 20px;margin:36px 0 20px;max-width:760px}.prx h2{margin:0 0 4px}.prx .stem{margin:10px 0 14px}
+.zk{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;align-items:center}.zk.an{border-bottom:2px solid var(--ink);margin-bottom:14px;padding-bottom:8px}.zk button{background:var(--bg);color:var(--ink);border-color:var(--line);font-family:var(--jf);font-size:18px;padding:8px 14px}
+.pl5{list-style:none;padding:0;max-width:760px}.pl5 li{margin:0;max-width:none;border-bottom:1px solid var(--line)}.pl5 a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;text-decoration:none;color:inherit}.pl5 b{font-size:19px}.pl5 span{color:var(--mute);grid-column:1}.pl5 em{font-style:normal;color:var(--ok);grid-row:1;grid-column:2}.pl5 a:hover b{text-decoration:underline}
+@media(max-width:640px){.prx{padding:16px 14px}.bn{display:block;overflow-x:auto}.bn td{padding:5px 8px;font-size:15px}.bn td+td::before{margin-right:8px}}
+.nw{white-space:nowrap}

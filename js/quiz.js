@@ -1,7 +1,7 @@
 // 通用做题：一次一题，立刻讲解，错题进错题本
 // 题目 id：g:课:序号（语法）、m:卷:题号（试卷）、l:卷:题号（听力）
 function itemOf(id){const[k,a,b]=id.split(':');
-  if(k==='g'){const g=GR.find(x=>x.id===a),p=g?.p[b];return p&&{id,tag:g.lv+' 语法',s:ja(p.s),o:p.o.map(x=>ja(x)),a:p.a,e:`<b>${esc(p.n)}</b>　${esc(p.m)}<br>${esc(p.e)}`,sk:'G'}}
+  if(k==='g'){const g=GR.find(x=>x.id===a),p=g?.p[b];return p&&{id,tag:g.lv+' 语法',s:ja(p.s),o:p.o.map(x=>ja(x)),a:p.a,e:`<b lang="ja">${esc(p.n)}</b>　${esc(p.m)}<br>${mx(p.e)}<br><a href="#lesson/${a}/${b}">回看这个句型的讲解</a>`,sk:'G'}}
   if(k==='m'){const E=EX[a],sec=E?.secs.find(s=>s.q.some(q=>q.i==b)),q=sec?.q.find(q=>q.i==b);return q&&{id,tag:E.lv+' '+q.t,pre:q.p!=null?passHTML(sec.ps[q.p]):'',s:ja(q.s),o:q.o.map(x=>ja(x)),a:q.a,e:(q.od?`正确顺序：${ja(q.od.join('　'))}<br>`:'')+esc(q.e),sk:q.p!=null&&q.t!=='文章の文法'?'R':'G',hint:HINT[q.t]}}
   if(k==='l'){const q=EX[a]?.L.find(q=>q.i==b);return q&&{id,tag:EX[a].lv+' '+q.t,au:'audio/'+q.f+'.mp3',s:q.sp?ja('{録音|ろくおん}を{聞|き}いて、{選|えら}んでください。'):ja(q.q),o:q.sp?q.o.map((_,i)=>String(i+1)):q.o.map(x=>ja(x)),a:q.a,e:esc(q.e)+`<br><a href="#lis/${a}/${b}">看原文并精听</a>`,sk:'L'}}
   if(k==='c'){const c=S.custom.find(c=>c.id===a),q=c?.q[b];return q&&{id,tag:c.lv+' 新题',pre:c.kind==='R'?`<div class="pass" lang="ja">${c.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:'',script:c.kind==='L'?c.script:null,s:`<span lang="ja">${esc(q.s)}</span>`,o:q.o.map(x=>`<span lang="ja">${esc(x)}</span>`),a:q.a,e:esc(q.e),sk:c.kind}}}

@@ -7,7 +7,7 @@ const parseDay=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c
 const addDays=(s,n)=>{const d=parseDay(s);d.setDate(d.getDate()+n);return day(d)};
 const diffDays=(a,b)=>Math.round((parseDay(b)-parseDay(a))/864e5);
 const firstSun=(y,m)=>{const d=new Date(y,m-1,1);d.setDate(1+(7-d.getDay())%7);return day(d)};
-const EXAMS=(()=>{const o=[],y=new Date().getFullYear();for(let i=y;i<y+4;i++)o.push(firstSun(i,7),firstSun(i,12));return o.filter(d=>d>=day()).slice(0,5)})();
+const EXAMS=(()=>{const o=[],y=new Date().getFullYear();for(let i=y;i<y+4;i++)o.push(firstSun(i,7),firstSun(i,12));return o.filter(d=>d>=day()).slice(0,8)})();
 const blank=()=>({set:{lv:'N3',date:EXAMS.find(d=>diffDays(day(),d)>270)||EXAMS[1],mins:45,furi:true,ai:{kind:'openai',url:'',key:'',model:''}},log:[],res:[],steps:{},kana:{},voc:{},known:{},mywords:[],custom:[],sess:{},mt:{},del:{},today:null,start:day()});
 let S=blank();
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S={...blank(),...o,set:{...blank().set,...o.set}}}}catch(e){}
@@ -18,7 +18,7 @@ function save(){stampAll();persistLocal();window.syLater&&syLater()}
 S._old=!!localStorage.getItem(KEY);stampAll(true);delete S._old;
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
 const SK={K:'假名',V:'单词',G:'语法',R:'阅读',L:'听力',M:'模考'};
-const LVS=['N5','N4','N3','N2'];
+const LVS=['N5','N4','N3','N2','N1'];
 const scope=()=>LVS.slice(0,LVS.indexOf(S.set.lv)+1);
 // 记录一次练习；act 用来和今天的任务对上
 function logIt(sk,min,act,name,score){min=Math.max(1,Math.round(min));S.log.push({d:day(),ts:Date.now(),sk,min,act,name,score});
@@ -47,6 +47,15 @@ function say(text,{rate=.95,who='F'}={}){return new Promise(r=>{if(!window.speec
 const SPR={};function playSprite(name,key){const s=SND[name][key];if(!s)return say(key);const a=SPR[name]=SPR[name]||new Audio('audio/'+name+'.mp3');clearTimeout(a._t);const go=()=>{a.currentTime=s[0];a.play().catch(()=>{});a._t=setTimeout(()=>a.pause(),(s[1]-s[0])*1000+120)};a.readyState>=1?go():(a.addEventListener('loadedmetadata',go,{once:true}),a.load())}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('已复制')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('已复制')}}
 const LC=l=>`var(--${String(l).toLowerCase()})`;
+// 中文讲解：「」里的日文带注音
+const mx=t=>esc(t).replace(/「([^「」]*)」/g,(m,a)=>`<span lang="ja">「${ruby(a)}」</span>`);
+// 语法详细讲解按级别载入
+const DL={};const loadD=lv=>DL[lv]=DL[lv]||new Promise((r,j)=>{const s=document.createElement('script');s.src='content/d'+lv[1]+'.js';s.onload=()=>r(window['D'+lv[1]]);s.onerror=()=>{DL[lv]=null;s.remove();j(Error('没有载入'))};document.head.append(s)});
+// 播放一段录音里的某一句；没有录音就用设备语音
+function clip(src,s,e,text,rate=1){if(!+e)return say(text,{rate:.95*rate});const a=SPR._c=SPR._c||new Audio(),u=`audio/g/${src}.mp3`;clearTimeout(a._t);window.speechSynthesis&&speechSynthesis.cancel();a.onerror=()=>say(text,{rate:.95*rate});
+  const go=()=>{a.playbackRate=rate;a.currentTime=+s;a.play().catch(()=>{});a._t=setTimeout(()=>a.pause(),(e-s)/rate*1000+150)};if(a._s!==u||a.error){a._s=u;a.src=u;a.addEventListener('loadedmetadata',go,{once:true});a.load()}else a.readyState>=1?go():a.addEventListener('loadedmetadata',go,{once:true})}
+const clipBtn=(id,t,text)=>'<span class="nw">'+[['听',1],['慢',.72]].map(([l,r])=>`<button class="alt sm" data-clip="${id}" data-s="${t?t[0]:0}" data-e="${t?t[1]:0}" data-t="${esc(plain(text))}" data-r="${r}" aria-label="${r<1?'慢速朗读':'朗读'}">${l}</button>`).join(' ')+'</span>';
+document.addEventListener('click',e=>{const d=e.target.closest('[data-clip]')?.dataset;if(d)clip(d.clip,d.s,d.e,d.t,+d.r)});
 const PAGES={};
 // AI 讲解：有接口就直接显示，没有就复制指令
 function aiAsk(box,prompt){if(!aiOn()){copy(prompt);box.innerHTML='<p class="note">指令已复制，粘贴到 Claude 或其他 AI 对话里发送。连接 API 后可以直接显示在这里，在“我的”页设置。</p>';return}
